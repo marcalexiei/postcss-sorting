@@ -33,7 +33,7 @@ Within an order array, you can include:
 	}
 	```
 
-**Unlisted elements will be placed after all listed elements.** So if you specify an array and do not include `declarations`, that means that all declarations will be placed after any other element.
+**Unlisted elements will be placed after all listed elements.** So if you specify an array and do not include `declarations`, that means that all declarations will be placed after any other element. *This can be changed with the [`sort-between-barriers`](../../README.md#sass-logic) option*.
 
 ## Extended at-rule objects
 

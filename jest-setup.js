@@ -16,7 +16,7 @@ global.groupTest = function groupTest(testGroups) {
 
 			testFn(message, () =>
 				postcss(postcssSorting(group.options))
-					.process(item.fixture, { from: undefined })
+					.process(item.fixture, { from: undefined, syntax: group.syntax })
 					.then((root) => {
 						expect(root.css).toEqual(item.expected);
 					}),

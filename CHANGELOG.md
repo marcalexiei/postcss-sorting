@@ -2,6 +2,10 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+* Added `sort-between-barriers` option. It keeps nodes that aren't sorted in place, and makes sorting safe for SCSS.
+
 ## 11.0.0
 
 * Updated shorthand data with new properties, and fixed some incorrect shorthands

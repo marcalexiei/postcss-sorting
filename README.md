@@ -27,6 +27,7 @@ The plugin has no default options. Everything is disabled by default.
 - [`order`](./lib/order/README.md): Specify the order of content within declaration blocks.
 - [`properties-order`](./lib/properties-order/README.md): Specify the order of properties within declaration blocks.
 - [`unspecified-properties-position`](./lib/properties-order/unspecified-properties-position.md): Specify position for properties not specified in `properties-order`.
+- `sort-between-barriers`: Keep nodes that aren't sorted in place, and never move anything across them. Recommended for SCSS. Defaults to `false`. See [Sass logic](#sass-logic).
 - `throw-validate-errors`: Throw config validation errors instead of showing and ignoring them. Defaults to `false`.
 
 ## Caveats
@@ -47,6 +48,23 @@ a {
 ### Ignored at-rules
 
 Some at-rules, like [control](https://sass-lang.com/documentation/file.SASS_REFERENCE.html#control_directives__expressions) and [function](https://sass-lang.com/documentation/file.SASS_REFERENCE.html#function_directives) directives in Sass, are ignored. It means rules won't touch content inside these at-rules, as doing so could change or break functionality.
+
+### Sass logic
+
+By default, `order` moves unlisted nodes to the bottom, and `properties-order` groups all declarations together. It could break code with Sass variables or control directives. With `sort-between-barriers: true` such nodes stay in place, and everything between them is sorted separately:
+
+```scss
+a {
+	/* 'color' and 'top' will be sorted as a single group. 'width' and 'left' will be sorted as a second group. */
+	color: red;
+	top: 0;
+	$size: 10px;
+	width: $size;
+	left: 0;
+}
+```
+
+Nodes listed in `order` are still moved, including variables and at-rules.
 
 ### CSS-in-JS
 

@@ -57,19 +57,21 @@ function plugin(css, opts) {
 		return;
 	}
 
+	const betweenBarriers = opts?.['sort-between-barriers'];
 	const unspecifiedPropertiesPosition = opts?.['unspecified-properties-position'] || 'bottom';
 
 	css.walk((input) => {
 		const node = getContainingNode(input);
 
 		if (order) {
-			sortNode(node, order);
+			sortNode(node, order, { betweenBarriers });
 		}
 
 		if (propertiesOrder) {
 			sortNodeProperties(node, {
 				order: propertiesOrder,
 				unspecifiedPropertiesPosition,
+				betweenBarriers,
 			});
 		}
 	});

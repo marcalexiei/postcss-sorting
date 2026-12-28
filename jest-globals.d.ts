@@ -9,6 +9,7 @@ declare var groupTest: (
 	testGroups: {
 		message?: string;
 		options: import('./lib/types.js').PluginOptions;
+		syntax?: import('postcss').Syntax;
 		cases: {
 			description?: string;
 			only?: boolean;

@@ -32,6 +32,7 @@ export type PluginOptions = {
 	order?: OrderOptionItem[];
 	'properties-order'?: PropertiesOrderOption;
 	'unspecified-properties-position'?: UnspecifiedPropertiesPositionOption;
+	'sort-between-barriers'?: boolean;
 	'throw-validate-errors'?: boolean;
 };
 
